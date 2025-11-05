@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+{% block title %}Lista de Séries{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Lista de Séries</h1>
+    <a href="{% url 'series-create' %}" class="btn btn-primary">Adicionar Nova Série</a>
+</div>
+<div class="row">
+    {% for serie in object_list %}
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="{% url 'series-detail' serie.pk %}">{{ serie.nome }}</a>
+                    </h5>
+                    <p class="card-text">
+                        <strong>Gênero:</strong> {{ serie.genero }}<br>
+                        <strong>Temporadas:</strong> {{ serie.temporadas }}<br>
+                        <strong>Ano:</strong> {{ serie.ano_lancamento }}
+                    </p>
+                    <a href="{% url 'series-update' serie.pk %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'series-delete' serie.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Nenhuma série cadastrada.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

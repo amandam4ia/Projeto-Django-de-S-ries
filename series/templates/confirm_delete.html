@@ -1,0 +1,16 @@
+
+{% extends 'base.html' %}
+{% block title %}Excluir Série{% endblock %}
+{% block content %}
+<div class="card border-danger">
+    <div class="card-body">
+        <h2 class="card-title text-danger">Excluir Série</h2>
+        <p>Tem certeza que deseja excluir a série "{{ object.nome }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirmar</button>
+            <a href="{% url 'series-list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

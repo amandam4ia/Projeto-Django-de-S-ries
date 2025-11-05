@@ -1,0 +1,17 @@
+
+{% extends 'base.html' %}
+{% block title %}Detalhe da Série{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">{{ object.nome }}</h2>
+        <p class="card-text"><strong>Gênero:</strong> {{ object.genero }}</p>
+        <p class="card-text"><strong>Temporadas:</strong> {{ object.temporadas }}</p>
+        <p class="card-text"><strong>Ano de Lançamento:</strong> {{ object.ano_lancamento }}</p>
+        <p class="card-text"><strong>Sinopse:</strong> {{ object.sinopse }}</p>
+        <a href="{% url 'series-update' object.pk %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'series-delete' object.pk %}" class="btn btn-danger">Excluir</a>
+        <a href="{% url 'series-list' %}" class="btn btn-secondary">Voltar para lista</a>
+    </div>
+</div>
+{% endblock %}
